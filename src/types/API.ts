@@ -48,6 +48,7 @@ export interface Campaign {
   level: number | null;
   ruleset: string;
   wikiLink?: string;
+  hasAudio: boolean;
 }
 
 export interface Document {

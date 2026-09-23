@@ -1,7 +1,7 @@
 import { authOptions } from "@/lib/authConfig";
 import { Campaign } from "@/types/API";
 import { getServerSession } from "next-auth";
-import { Edit3, Octagon, Users } from "react-feather";
+import { Edit3, Headphones, Octagon, Users } from "react-feather";
 import { IconLink, LevelUpButton } from "./button";
 
 interface Props {
@@ -67,6 +67,14 @@ export default async function CampaignInfo({
             icon={<Edit3 />}
             label="Wiki"
             target="_blank"
+          />
+        ) : null}
+
+        {campaign.hasAudio ? (
+          <IconLink
+            href={`/sounds/${campaign.legacyCampaignId}`}
+            icon={<Headphones />}
+            label="Recordings"
           />
         ) : null}
 
