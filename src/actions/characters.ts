@@ -28,7 +28,11 @@ export async function getCampaigns(
   sortingParam?: SortingParam,
   filter = {} as Filter<Document>
 ) {
-  return await getWithFilter("campaigns", sortingParam, filter);
+  return await getWithFilter(
+    "campaigns",
+    sortingParam || { field: "legacyCampaignId", direction: "ASC" },
+    filter
+  );
 }
 
 export async function insertCharacter(prevState: any, formData: FormData) {
