@@ -50,7 +50,7 @@ export default async function RecordingsPage({ params }: Readonly<Props>) {
       <div className="title">
         Recordings {parsedRecordings[0].folder.split(" ").slice(1).join(" ")}
       </div>
-      <RecordingsPlayer sounds={parsedRecordings} />
+      <RecordingsPlayer sounds={parsedRecordings.toReversed()} />
     </>
   );
 }

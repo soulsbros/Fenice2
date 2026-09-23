@@ -67,8 +67,9 @@ export default async function SoundsPage() {
               </Link>
             </>
           ) : null}
-          {Array.from(new Set(parsedRecordings.map((el) => el.folder))).map(
-            (folder) =>
+          {Array.from(new Set(parsedRecordings.map((el) => el.folder)))
+            .toReversed()
+            .map((folder) =>
               allowedCampaigns.some(
                 (campaign) =>
                   campaign.legacyCampaignId.toString() ==
@@ -82,7 +83,7 @@ export default async function SoundsPage() {
                   {folder.split(" ").slice(1).join(" ")}
                 </Link>
               ) : null
-          )}
+            )}
         </>
       ) : null}
     </>
