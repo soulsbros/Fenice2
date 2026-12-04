@@ -10,11 +10,11 @@ on:
 
 jobs:
   lint:
-    uses: soulsbros/CICD-template/.github/workflows/node.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+    uses: soulsbros/CICD-template/.github/workflows/node.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
 
   build-branches-x64:
     # Build all branches but push only in main
-    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
     if: github.ref_type == 'branch'
     needs: lint
     with:
@@ -28,7 +28,7 @@ jobs:
 
   # build-branches-arm:
   #   # Build all branches but push only in main (no ping)
-  #   uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+  #   uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
   #   if: github.ref_type == 'branch'
   #   needs: lint
   #   with:
@@ -42,7 +42,7 @@ jobs:
   #     WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
 
   sonarqube:
-    uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
+    uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@53b619a6b553770c0978d34f55723d6492b2fcf2 # 1.1.8
     if: github.ref_name == 'main'
     needs: lint
     with:
