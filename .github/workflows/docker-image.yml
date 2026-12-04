@@ -10,15 +10,15 @@ on:
 
 jobs:
   lint:
-    uses: soulsbros/CICD-template/.github/workflows/node.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
+    uses: soulsbros/CICD-template/.github/workflows/node.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
 
   build-branches-x64:
     # Build all branches but push only in main
-    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
+    uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
     if: github.ref_type == 'branch'
     needs: lint
     with:
-      image-name: steeven9/fenice2:latest
+      image_name: steeven9/fenice2:latest
       push: ${{ github.ref_name == 'main' }}
       ping_webhook: ${{ github.ref_name == 'main' }}
     secrets:
@@ -28,11 +28,11 @@ jobs:
 
   # build-branches-arm:
   #   # Build all branches but push only in main (no ping)
-  #   uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
+  #   uses: soulsbros/CICD-template/.github/workflows/docker-build.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
   #   if: github.ref_type == 'branch'
   #   needs: lint
   #   with:
-  #     image-name: steeven9/fenice2:arm
+  #     image_name: steeven9/fenice2:arm
   #     push: ${{ github.ref_name == 'main' }}
   #     ping_webhook: false
   #     runner: ubuntu-26.04-arm
@@ -42,10 +42,10 @@ jobs:
   #     WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
 
   sonarqube:
-    uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@fea0405eec0f9c81249177489c86a62aa9a327fa # 1.1.6
+    uses: soulsbros/CICD-template/.github/workflows/sonarqube.yml@13ba1a3751fdf2f789bd23146bf742d222034d72 # 1.1.7
     if: github.ref_name == 'main'
     needs: lint
     with:
-      ignore-failed-gate: true
+      ignore_failed_gate: true
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
